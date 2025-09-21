@@ -1,0 +1,246 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 10% ;
+  min-height: 80vh;
+  color: white;
+  gap: 4rem; /* more breathing room */
+  position: relative;
+  overflow: hidden;
+  max-width: 1800px;
+  margin: 0 auto; /* center container */
+}
+
+/* Background effect */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(160, 102, 255, 0.15), transparent 40%),
+              radial-gradient(circle at 30% 30%, rgba(0, 114, 255, 0.15), transparent 40%);
+  z-index: 0;
+}
+
+/* Left Content */
+.hero-left {   
+  flex: 0 0 50%;
+  position: relative;
+  z-index: 1;
+  max-width: 600px; /* restrict width */
+  animation: slideInLeft 1.2s ease-out forwards;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+  white-space: normal; /* ✅ allow wrapping */
+}
+
+.hero-para {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  max-width: 500px;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  line-height: 1.7;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.hero-btn {
+  padding: 1rem 2.2rem;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 114, 255, 0.35);
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 28px rgba(0, 114, 255, 0.55);
+}
+
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.7s ease;
+}
+.hero-btn:hover::before { left: 100%; }
+
+/* Right Content */
+.hero-right {
+  flex: 0 0 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: slideInRight 1.2s ease-out forwards;
+  animation-delay: 0.6s;
+  z-index: 1;
+  height: 480px;
+}
+
+.pattern {
+  width: 100%;
+  height: 100%;
+  max-width: 500px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pattern::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#00c6ff 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.25;
+  border-radius: 30px;
+}
+
+.hero-img {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  margin: 0 auto;
+  transform: scaleX(-1); /* flipped permanently */
+  transition: transform 0.5s ease;
+  animation: imageEntrance 1.4s ease forwards;
+}
+
+
+.hero-img:hover {
+  transform: scaleX(-1) scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 7%;
+  }
+  .hero-left, .hero-right {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .hero-right {
+    margin-top: 2rem;
+    height: auto;
+  }
+  .hero-title {
+    margin: 0 auto;
+  }
+  .hero-para {
+    margin: 0 auto 2rem;
+  }
+  .hero-img {
+    max-width: 320px;
+  }
+}
+
+/* =====================
+   ✨ HERO ANIMATIONS ✨
+===================== */
+
+/* Left Content Entrance */
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Right Content Entrance */
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade Up (paragraph, small elements) */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Image Entrance with depth */
+@keyframes imageEntrance {
+  0% { opacity: 0; transform: scale(0.9) rotate(3deg) translateY(40px); filter: blur(6px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); filter: blur(0); }
+}
+
+/* Gradient text shimmer */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating glowing background */
+@keyframes floatingGlow {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-12px) scale(1.03); opacity: 1; }
+}
+
+/* Button entrance bounce */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  60% { opacity: 1; transform: scale(1.05) translateY(-6px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* =====================
+   ✨ APPLY ANIMATIONS ✨
+===================== */
+
+/* Background glow animation */
+.hero::before {
+  animation: floatingGlow 6s ease-in-out infinite;
+}
+
+/* Title gradient animation */
+.hero-title {
+  animation: gradientShift 6s ease infinite;
+}
+
+/* Paragraph fade-in */
+.hero-para {
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+/* Button bounce entrance */
+.hero-btn {
+  animation: bounceIn 1s ease forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+/* Image entrance */
+.hero-img {
+  animation: imageEntrance 1.4s ease forwards;
+  animation-delay: 0.8s;
+  opacity: 0;
+}

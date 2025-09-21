@@ -1,0 +1,142 @@
+.footer {
+  background: #0d0d0d;
+  color: #fff;
+  padding: 60px 20px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+/* Logo */
+.footer-logo h2 {
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-logo span {
+  color: #ffffff;
+}
+.gradient-text {
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+.footer-logo p {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* Headings */
+.footer-heading {
+  font-size: 18px;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #00c6ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Navigation & Services */
+.footer-nav ul,
+.footer-services ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-nav ul li,
+.footer-services ul li {
+  margin-bottom: 10px;
+}
+
+.footer-nav ul li a,
+.footer-services ul li a {
+  text-decoration: none;
+  color: #ddd;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.footer-nav ul li a:hover,
+.footer-services ul li a:hover {
+  color: #00c6ff;
+}
+
+/* Subscribe */
+.footer-subscribe p {
+  font-size: 14px;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.subscribe-box {
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-box input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.subscribe-box button {
+  padding: 10px 20px;
+  border: none;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 114, 255, 0.35);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.subscribe-box button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 28px rgba(0, 114, 255, 0.55);
+}
+
+.subscribe-box button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s ease;
+}
+.subscribe-box button:hover::before {
+  left: 100%;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.6;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 15px;
+}
+
+/* Gradient Animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

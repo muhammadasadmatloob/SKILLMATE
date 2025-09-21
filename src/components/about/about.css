@@ -1,0 +1,194 @@
+.about-section {
+  width: 100%;
+  background: #0b0b0f;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background glow effects (same as hero) */
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(160, 102, 255, 0.12), transparent 45%),
+              radial-gradient(circle at 30% 30%, rgba(0, 114, 255, 0.12), transparent 45%);
+  z-index: 0;
+  animation: floatingGlow 6s ease-in-out infinite;
+}
+
+.about-container {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  background: rgba(20, 20, 30, 0.9);
+  border-radius: 40px;
+  padding: 60px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.about-content {
+  max-width: 600px;
+  z-index: 2;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.about-text {
+  font-size: 1.2rem;
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-text .highlight {
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.about-subtext {
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+.about-image {
+  position: absolute;
+  right: -140px;
+  bottom: -30px;
+  perspective: 1200px;
+  z-index: 3;
+}
+
+/* Phone Mockup */
+.phone-mockup {
+  width: 280px;
+  height: 520px;
+  background: #111;
+  border-radius: 40px;
+  border: 4px solid #2b2b3a;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform: rotateY(-15deg) rotateX(5deg);
+  animation: floatPhone 6s ease-in-out infinite;
+}
+
+.phone-screen {
+  width: 90%;
+  height: 90%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff, #a166ff);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.app-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.screen-text {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.coming-soon-overlay {
+  position: absolute;
+  bottom: 20px;
+  background: #ff3d00;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Floating animation */
+@keyframes floatPhone {
+  0% { transform: translateY(0px) rotateY(-15deg) rotateX(5deg); }
+  50% { transform: translateY(-20px) rotateY(-10deg) rotateX(6deg); }
+  100% { transform: translateY(0px) rotateY(-15deg) rotateX(5deg); }
+}
+
+/* Glow + gradient shift animations (same as hero) */
+@keyframes floatingGlow {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-12px) scale(1.03); opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 30px;
+  }
+
+  .about-image {
+    position: relative;
+    right: 0;
+    bottom: 0;
+    margin-top: 40px;
+    perspective: none;
+  }
+
+  .phone-mockup {
+    width: 220px;
+    height: 420px;
+    transform: none;
+    animation: none;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-title {
+    font-size: 2.2rem;
+  }
+
+  .about-text {
+    font-size: 1rem;
+  }
+
+  .phone-mockup {
+    width: 180px;
+    height: 360px;
+  }
+}
